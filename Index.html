@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Entrenamiento Inteligente</title>
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>WORKOUT TRACKER</h1>
+        <p id="fecha-actual"></p>
+    </header>
+
+<!-- Selector de Días de la Semana e Historial -->
+    <nav class="selector-dias">
+        <button data-dia="Lunes" onclick="cargarDia('Lunes')">L</button>
+        <button data-dia="Martes" onclick="cargarDia('Martes')">M</button>
+        <button data-dia="Miércoles" onclick="cargarDia('Miércoles')">M</button>
+        <button data-dia="Jueves" onclick="cargarDia('Jueves')">J</button>
+        <button data-dia="Viernes" onclick="cargarDia('Viernes')">V</button>
+        <button data-dia="Sábado" onclick="cargarDia('Sábado')">S</button>
+        <!-- Nuevo botón para cambiar de pantalla -->
+        <button id="btn-historial" onclick="verHistorial()" style="background: #2c3e50; font-weight: bold; width: auto; padding: 0 15px;">📊 Historial</button>
+    </nav>
+
+    <main>
+        <!-- PANTALLA 1: Entrenamientos del Día -->
+        <div id="pantalla-entreno">
+            <div id="contenedor-rutina">
+                <!-- Acá se inyecta la rutina dinámicamente con JS -->
+            </div>
+            
+            <!-- Nuevo Botón de Acción para cerrar el día -->
+            <div id="bloque-finalizar" style="display: none; text-align: center; margin: 30px 0;">
+                <button id="btn-finalizar" onclick="finalizarEntrenamiento()" style="background: #27ae60; color: white; border: none; padding: 15px 30px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; max-width: 400px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                    ✅ Finalizar Entrenamiento de Hoy
+                </button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 2: Nueva Sección de Historial (Oculta por defecto) -->
+        <div id="pantalla-historial" style="display: none;">
+            <h2 style="color: var(--azul-brillante); margin-bottom: 20px;">📜 Bitácora de Actividad</h2>
+            
+            <div style="background: #1e1e1e; border: 1px solid #333; border-radius: 8px; padding: 15px; margin-bottom: 25px;">
+                <label for="selector-ejercicio-filtro" style="color: #e0e0e0; display: block; margin-bottom: 8px; font-size: 0.95rem; font-weight: bold;">📈 Analizar sobrecarga progresiva:</label>
+                <select id="selector-ejercicio-filtro" onchange="analizarProgresoEjercicio()" style="width: 100%; background: #2a2a2a; color: white; border: 1px solid #555; padding: 10px; border-radius: 6px; font-size: 1rem; cursor: pointer;">
+    <option value="">-- Seleccionar un ejercicio --</option>
+</select>
+                
+               <div id="metricas-progreso" style="margin-top: 15px; display: none;">
+
+                    <div style="background: #262626; padding: 10px; border-radius: 6px; margin-bottom: 20px; max-height: 220px; position: relative;">
+                        <canvas id="graficoProgreso"></canvas>
+                    </div>
+
+                    <div id="lista-metricas-texto"></div>
+                </div>
+
+            <div id="registro-historial">
+                <p style="color: var(--texto-mutado); text-align: center;">No hay entrenamientos guardados todavía.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

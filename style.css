@@ -1,0 +1,272 @@
+/* ==========================================================================
+   VARIABLES Y CONFIGURACIÓN GENERAL
+   ========================================================================== */
+:root {
+    --bg-principal: #121212;      /* Fondo oscuro profundo */
+    --bg-tarjeta: #1e1e1e;        /* Gris oscuro para bloques y tarjetas */
+    --azul-acero: #1f4e78;        /* Color de acento para cabeceras y botones */
+    --azul-brillante: #2980b9;    /* Para estados activos y hovers */
+    --texto-blanco: #ffffff;
+    --texto-mutado: #aaaaaa;       /* Gris claro para notas secundarias */
+    --verde-exito: #27ae60;       /* Para series completadas */
+    --borde: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent; /* Quita el destello azul al tocar en celular */
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--texto-blanco);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: 20px; /* Espacio al final para que no pegue al borde del fono */
+}
+
+/* ==========================================================================
+   ENCABEZADO (HEADER)
+   ========================================================================== */
+header {
+    background: linear-gradient(135deg, var(--azul-acero), #112d47);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    color: var(--texto-mutado);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    text-transform: capitalize;
+}
+
+/* ==========================================================================
+   SELECTOR DE DÍAS (NAV)
+   ========================================================================== */
+.selector-dias {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--bg-tarjeta);
+    padding: 10px;
+    border-bottom: 1px solid var(--borde);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.selector-dias button {
+    flex: 1;
+    margin: 0 4px;
+    padding: 12px 0;
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    color: var(--texto-blanco);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.selector-dias button:active, 
+.selector-dias button.activo {
+    background-color: var(--azul-acero);
+    border-color: var(--azul-brillante);
+    transform: scale(0.95);
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL Y PANTALLAS
+   ========================================================================== */
+main {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.pantalla-inicio {
+    text-align: center;
+    margin: auto 0;
+    color: var(--texto-mutado);
+}
+
+.pantalla-inicio h2 {
+    color: var(--texto-blanco);
+    margin-bottom: 10px;
+}
+
+.encabezado-dia {
+    margin-bottom: 15px;
+    border-left: 4px solid var(--azul-acero);
+    padding-left: 10px;
+}
+
+.encabezado-dia h2 {
+    font-size: 1.3rem;
+}
+
+.cargando {
+    color: var(--texto-mutado);
+    font-style: italic;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* ==========================================================================
+   TARJETAS DE EJERCICIOS Y REGISTRO
+   ========================================================================== */
+.tarjeta-ejercicio {
+    background-color: var(--bg-tarjeta);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    border: 1px solid #252525;
+}
+
+.tarjeta-ejercicio h3 {
+    font-size: 1.15rem;
+    color: var(--texto-blanco);
+    margin-bottom: 4px;
+}
+
+.repes-info {
+    font-size: 0.9rem;
+    color: var(--azul-brillante);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.nota-tecnica {
+    font-size: 0.8rem;
+    color: var(--texto-mutado); /* Línea corregida aquí */
+    background-color: rgba(31, 78, 120, 0.15);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border-left: 3px solid var(--azul-acero);
+    margin-bottom: 15px;
+}
+
+/* Tabla interna de registro */
+.registro-series {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-registro, .fila-serie {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    text-align: center;
+    padding: 6px 0;
+}
+
+.header-registro {
+    font-size: 0.8rem;
+    color: var(--texto-mutado);
+    border-bottom: 1px solid var(--borde);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.fila-serie {
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    transition: background-color 0.3s ease;
+    border-radius: 6px;
+}
+
+.numero-serie {
+    font-weight: bold;
+    color: var(--texto-mutado);
+}
+
+/* Estilo para las cajitas de entrada de peso */
+.input-peso {
+    background-color: var(--bg-principal);
+    border: 1px solid var(--borde);
+    color: var(--texto-blanco);
+    text-align: center;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 1rem;
+    width: 80%;
+    margin: 0 auto;
+    font-weight: bold;
+}
+
+.input-peso:focus {
+    border-color: var(--azul-brillante);
+    outline: none;
+}
+
+/* El Checkbox estilo botón */
+.check-completado {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: var(--verde-exito);
+    margin: 0 auto;
+}
+
+/* Animación visual al completar la serie */
+.serie-completada {
+    background-color: rgba(39, 174, 96, 0.1);
+}
+.serie-completada .numero-serie {
+    color: var(--verde-exito);
+}
+
+.pantalla-descanso {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 1.1rem;
+    color: var(--texto-mutado);
+}
+
+/* Feedback visual para cuando completás una serie */
+.serie-completada {
+    background-color: rgba(39, 174, 96, 0.2) !important; /* Verde sutil de fondo */
+}
+
+.serie-completada .btn-check {
+    background-color: #27ae60 !important; /* Botón verde brillante */
+    color: white !important;
+}
+
+/* Botón de OK base (Inactivo - Gris y vacío) */
+.btn-check {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    color: transparent; /* Mantiene el tilde oculto al inicio */
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+/* Estado Activo: SOLO se pinta el cuadradito de verde y muestra el tilde blanco */
+.btn-check.activado {
+    background-color: #27ae60 !important;
+    border-color: #2ecc71 !important;
+    color: white !important;
+}
